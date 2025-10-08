@@ -60,7 +60,8 @@ public class AWhitelistManager {
         }
         String playerName = player.getGameProfile().getName();
         Map<String, AWhitelistInfoBO> whitelistInfo = whitelist.getWhitelistInfo();
-        AWhitelistInfoBO aWhitelistInfoBO = whitelistInfo.get(playerName);
+        // lowercase player name for case-insensitive check
+        AWhitelistInfoBO aWhitelistInfoBO = whitelistInfo.get(playerName.toLowerCase());
         if (aWhitelistInfoBO == null) {
             return false;
         }
@@ -98,7 +99,8 @@ public class AWhitelistManager {
         if (whitelistInfo.containsKey(playerName)) {
             return false;
         } else {
-            whitelistInfo.put(playerName, new AWhitelistInfoBO(playerName, null));
+            // save lowercase player name key for case-insensitive check
+            whitelistInfo.put(playerName.toLowerCase(), new AWhitelistInfoBO(playerName, null));
             saveToFileAsync();
             return true;
         }
@@ -135,7 +137,8 @@ public class AWhitelistManager {
                 }
                 continue;
             }
-            whitelistInfo.put(playerName, new AWhitelistInfoBO(playerName, vanillaWhitelistElement.getUuid()));
+            // save lowercase player name key for case-insensitive check
+            whitelistInfo.put(playerName.toLowerCase(), new AWhitelistInfoBO(playerName, vanillaWhitelistElement.getUuid()));
         }
         return result;
     }
