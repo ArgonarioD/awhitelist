@@ -1,0 +1,8 @@
+{
+  "commands.awhitelist.add.success": "Added {0} to the AWhitelist successfully!",
+  "commands.awhitelist.add.duplicated": "{0} is already in the AWhitelist.",
+  "commands.awhitelist.add.exception": "An error occurred while adding {0} to the AWhitelist: {1}",
+
+  "commands.awhitelist.reload.success": "AWhitelist reloaded successfully!",
+  "commands.awhitelist.reload.exception": "An error occurred while reloading the AWhitelist: {0}"
+}

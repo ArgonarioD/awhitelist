@@ -1,0 +1,8 @@
+{
+  "commands.awhitelist.add.success": "成功将 {0} 添加至 AWhitelist 白名单！",
+  "commands.awhitelist.add.duplicated": "{0} 已在 AWhitelist 白名单中。",
+  "commands.awhitelist.add.exception": "将 {0} 添加至 AWhitelist 白名单时发生错误：{1}",
+
+  "commands.awhitelist.reload.success": "重新加载 AWhitelist 白名单成功！",
+  "commands.awhitelist.reload.exception": "重新加载 AWhitelist 白名单时发生错误：{0}"
+}
