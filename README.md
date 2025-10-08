@@ -15,6 +15,6 @@ AWhitelist is a Minecraft mod designed to replace the vanilla whitelist system, 
 
 ## Commands
 
-- `/awhitelist add <playerName>`: Adds a player to the whitelist.
-
-- `/awhitelist reload`: Reloads the whitelist from the configuration file (`config/awhitelist.json`).
+- `/awhitelist add <playerName>`: Adds a player to the AWhitelist.
+- `/awhitelist reload`: Reloads the AWhitelist from the configuration file (`config/awhitelist.json`).
+- `/awhitelist list`: Lists all players currently on the AWhitelist.

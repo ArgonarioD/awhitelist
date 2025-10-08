@@ -7,6 +7,11 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
+import tech.argonariod.mc.mod.awhitelist.model.AWhitelistInfoBO;
+
+import java.util.Collection;
+import java.util.stream.Collectors;
 
 @Slf4j
 @AllArgsConstructor
@@ -26,6 +31,9 @@ public class AWhitelistCommand {
                 )
                 .then(Commands.literal("reload")
                         .executes(this::reloadWhitelist)
+                )
+                .then(Commands.literal("list")
+                        .executes(this::listWhitelist)
                 )
         );
     }
@@ -56,6 +64,31 @@ public class AWhitelistCommand {
         } catch (Exception e) {
             log.error("Exception occurred when reloading whitelist", e);
             ctx.getSource().sendFailure(Locales.getLocaleLiteral("commands.awhitelist.reload.exception", e.getMessage()));
+            return EXCEPTION;
+        }
+    }
+
+    private int listWhitelist(CommandContext<CommandSourceStack> ctx) {
+        try {
+            Collection<AWhitelistInfoBO> allWhitelistInfo = whitelistManager.getAllWhitelistInfo();
+            if (allWhitelistInfo.isEmpty()) {
+                ctx.getSource().sendSuccess(() -> Locales.getLocaleLiteral("commands.awhitelist.list.empty"), false);
+                return SUCCESS;
+            }
+            String whitelistStr = allWhitelistInfo.stream()
+                    .map(info -> {
+                        if (info.getUuid() != null) {
+                            return info.getName() + " (" + info.getUuid() + ")";
+                        } else {
+                            return info.getName();
+                        }
+                    })
+                    .collect(Collectors.joining(", "));
+            ctx.getSource().sendSuccess(() -> Component.literal(whitelistStr), false);
+            return SUCCESS;
+        } catch (Exception e) {
+            log.error("Exception occurred when listing whitelist", e);
+            ctx.getSource().sendFailure(Locales.getLocaleLiteral("commands.awhitelist.list.exception", e.getMessage()));
             return EXCEPTION;
         }
     }

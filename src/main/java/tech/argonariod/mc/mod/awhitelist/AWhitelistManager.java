@@ -15,6 +15,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.*;
@@ -106,6 +107,11 @@ public class AWhitelistManager {
         }
     }
 
+    public Collection<AWhitelistInfoBO> getAllWhitelistInfo() {
+        return whitelist.getWhitelistInfo().values();
+    }
+
+    @SuppressWarnings("UnusedReturnValue")
     private CompletableFuture<Void> saveToFileAsync() {
         return CompletableFuture.runAsync(() -> {
             try {

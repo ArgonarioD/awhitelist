@@ -15,6 +15,6 @@ AWhitelist 是一个用于替代原版白名单功能的 Minecraft 模组，特�
 
 ## 指令说明
 
-- `/awhitelist add <playerName>`：将玩家添加到白名单。
-
-- `/awhitelist reload`：从配置文件（`config/awhitelist.json`）重新加载白名单。
+- `/awhitelist add <playerName>`：将玩家添加到 AWhitelist 白名单。
+- `/awhitelist reload`：从配置文件（`config/awhitelist.json`）重新加载 AWhitelist 白名单。
+- `/awhitelist list`：列出当前所有在 AWhitelist 白名单中的玩家。
