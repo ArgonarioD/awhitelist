@@ -16,9 +16,9 @@ AWhitelist 是一个用于替代原版白名单功能的 Minecraft 模组，特�
 
 ## 构建
 
-- `gradle build`：构建 Forge 1.20.1 版本，并将产物复制到 `build/libs/awhitelist-1.0.0.jar`。
+- `gradle build`：构建 Forge 1.20.1 版本，并将产物复制到 `build/libs/awhitelist-1.0.0-forge-1.20.1.jar`。
 - `gradle buildForge1201`：仅构建 Forge 1.20.1 版本。
-- `gradle buildNeoForge1211`：仅构建 NeoForge 1.21.1 版本，并将产物复制到 `build/libs/awhitelist-mc1.21.1-neoforge-1.0.0.jar`。
+- `gradle buildNeoForge1211`：仅构建 NeoForge 1.21.1 版本，并将产物复制到 `build/libs/awhitelist-1.0.0-neoforge-1.21.1.jar`。
 - `gradle buildAllVersions`：同时构建两个受支持版本。
 
 ## 指令说明

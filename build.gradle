@@ -19,7 +19,7 @@ def minecraftTargets = [
                 packFormat           : 15,
                 archiveName          : mod_id,
                 artifactTask         : 'reobfJar',
-                jarName              : "${mod_id}-${mod_version}.jar"
+                jarName              : "${mod_id}-${mod_version}-forge-1.20.1.jar"
         ],
         'neoforge-1.21.1': [
                 loader               : 'neoforge',
@@ -32,7 +32,7 @@ def minecraftTargets = [
                 packFormat           : 34,
                 archiveName          : "${mod_id}-mc1.21.1-neoforge",
                 artifactTask         : 'jar',
-                jarName              : "${mod_id}-mc1.21.1-neoforge-${mod_version}.jar"
+                jarName              : "${mod_id}-${mod_version}-neoforge-1.21.1.jar"
         ]
 ]
 
@@ -250,15 +250,15 @@ configure(neoForgeProjects) {
 
 tasks.register('collectForge1201Artifact', Copy) {
     dependsOn ':forge-1.20.1:reobfJar'
-    from project(':forge-1.20.1').layout.buildDirectory.dir('libs')
-    include minecraftTargets['forge-1.20.1'].jarName
+    from(project(':forge-1.20.1').layout.buildDirectory.file("libs/${mod_id}-${mod_version}.jar"))
+    rename { minecraftTargets['forge-1.20.1'].jarName }
     into layout.buildDirectory.dir('libs')
 }
 
 tasks.register('collectNeoForge1211Artifact', Copy) {
     dependsOn ':neoforge-1.21.1:jar'
-    from project(':neoforge-1.21.1').layout.buildDirectory.dir('libs')
-    include minecraftTargets['neoforge-1.21.1'].jarName
+    from(project(':neoforge-1.21.1').layout.buildDirectory.file("libs/${mod_id}-mc1.21.1-neoforge-${mod_version}.jar"))
+    rename { minecraftTargets['neoforge-1.21.1'].jarName }
     into layout.buildDirectory.dir('libs')
 }
 
