@@ -6,12 +6,20 @@ AWhitelist is a Minecraft mod designed to replace the vanilla whitelist system, 
 
 ## Supported Platforms & Versions
 
-- Platform: Forge
-- Minecraft Version: 1.20.1
+- Forge: Minecraft 1.20.1
+- NeoForge: Minecraft 1.21.1
 
 ## Installation
 
 - **Server-side only:** Install this mod on your server. Installing on the client has no effect.
+- **Disable vanilla whitelist:** After enabling this mod, do not also enable the server's vanilla whitelist. Keep `white-list=false` in `server.properties`.
+
+## Build
+
+- `gradle build`: builds the Forge 1.20.1 jar and copies it to `build/libs/awhitelist-1.0.0.jar`.
+- `gradle buildForge1201`: builds only the Forge 1.20.1 jar.
+- `gradle buildNeoForge1211`: builds only the NeoForge 1.21.1 jar and copies it to `build/libs/awhitelist-mc1.21.1-neoforge-1.0.0.jar`.
+- `gradle buildAllVersions`: builds both supported jars.
 
 ## Commands
 

@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "description": "awhitelist resources",
+    "pack_format": ${pack_format}
+  }
+}

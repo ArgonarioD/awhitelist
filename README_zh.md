@@ -6,12 +6,20 @@ AWhitelist 是一个用于替代原版白名单功能的 Minecraft 模组，特�
 
 ## 支持平台与版本
 
-- 平台：Forge
-- Minecraft 版本：1.20.1
+- Forge：Minecraft 1.20.1
+- NeoForge：Minecraft 1.21.1
 
 ## 安装说明
 
 - **仅服务端安装：** 请将本模组安装在服务器端，客户端安装无效。
+- **关闭原版白名单：** 启用本模组后，请不要同时启用服务端原版白名单功能；在 `server.properties` 中保持 `white-list=false`。
+
+## 构建
+
+- `gradle build`：构建 Forge 1.20.1 版本，并将产物复制到 `build/libs/awhitelist-1.0.0.jar`。
+- `gradle buildForge1201`：仅构建 Forge 1.20.1 版本。
+- `gradle buildNeoForge1211`：仅构建 NeoForge 1.21.1 版本，并将产物复制到 `build/libs/awhitelist-mc1.21.1-neoforge-1.0.0.jar`。
+- `gradle buildAllVersions`：同时构建两个受支持版本。
 
 ## 指令说明
 

@@ -3,33 +3,28 @@ package tech.argonariod.mc.mod.awhitelist;
 import lombok.extern.slf4j.Slf4j;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.server.ServerAboutToStartEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.IExtensionPoint;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.network.NetworkConstants;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 
 @Slf4j
-@Mod(AWhitelist.MODID)
-public class AWhitelist {
+@Mod(AWhitelistNeoForge.MODID)
+public class AWhitelistNeoForge {
 
     public static final String MODID = "awhitelist";
     private AWhitelistManager whitelistManager;
 
-    public AWhitelist(FMLJavaModLoadingContext modLoadingContext) {
-        modLoadingContext.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
-        modLoadingContext.registerExtensionPoint(IExtensionPoint.DisplayTest.class,
-                () -> new IExtensionPoint.DisplayTest(
-                        () -> NetworkConstants.IGNORESERVERONLY,
-                        (remoteVersion, isFromServer) -> isFromServer
-                ));
-        MinecraftForge.EVENT_BUS.register(this);
+    public AWhitelistNeoForge(IEventBus modEventBus, ModContainer modContainer) {
+        modContainer.registerConfig(ModConfig.Type.COMMON, NeoForgeConfig.SPEC);
+        modEventBus.addListener(NeoForgeConfig::onLoad);
+        NeoForge.EVENT_BUS.register(this);
     }
 
     @SubscribeEvent
@@ -48,13 +43,13 @@ public class AWhitelist {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (!Config.isEnableCheck()) {
+        if (!NeoForgeConfig.isEnableCheck()) {
             return;
         }
         if (event.getEntity() instanceof ServerPlayer player) {
             boolean playerWhitelisted = whitelistManager.isPlayerWhitelisted(player);
             if (!playerWhitelisted) {
-                player.connection.disconnect(Component.literal(Config.getWhitelistKickMessage()));
+                player.connection.disconnect(Component.literal(NeoForgeConfig.getWhitelistKickMessage()));
                 log.warn("Player {} (uuid={}) is not whitelisted, kicked.", player.getGameProfile().getName(), player.getUUID());
             }
         }
